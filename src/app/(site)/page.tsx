@@ -19,7 +19,6 @@ import { Gallery } from "@/components/site/gallery";
 import { HeroFilm } from "@/components/site/hero-film";
 import { ServiceIndex } from "@/components/site/service-index";
 import { SplitWords } from "@/components/site/split-words";
-import { VisitInfo } from "@/components/site/visit-info";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { formatMinutes } from "@/lib/time";
 import { getCatalog, getSettings } from "@/server/catalog";
@@ -284,7 +283,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <VisitInfo />
       <BookingCta />
     </>
   );
