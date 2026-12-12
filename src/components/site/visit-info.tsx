@@ -1,6 +1,6 @@
 import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import { weekRows } from "@/lib/hours";
-import { formatPhone } from "@/lib/phone";
+import { formatPhone, whatsappUrl } from "@/lib/phone";
 import { mapsUrl } from "@/lib/settings";
 import { getSettings } from "@/server/catalog";
 
@@ -37,9 +37,14 @@ export async function VisitInfo({ title = "Vieni a trovarci" }: { title?: string
 
         <div className="prose-body mt-8 flex flex-col items-start gap-1.5">
           {contact.phone && (
-            <a href={`tel:${contact.phone}`} className="link-grow">
-              {formatPhone(contact.phone)}
-            </a>
+            <>
+              <a href={`tel:${contact.phone}`} className="link-grow">
+                {formatPhone(contact.phone)}
+              </a>
+              <a href={whatsappUrl(contact.phone)} target="_blank" rel="noreferrer" className="link-grow">
+                WhatsApp
+              </a>
+            </>
           )}
           {contact.email && (
             <a href={`mailto:${contact.email}`} className="link-grow break-all">

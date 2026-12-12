@@ -2,7 +2,7 @@ import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { Monogram, Wordmark } from "@/components/brand/logo";
 import { weekRows } from "@/lib/hours";
-import { formatPhone } from "@/lib/phone";
+import { formatPhone, whatsappUrl } from "@/lib/phone";
 import { mapsUrl } from "@/lib/settings";
 import { getSettings } from "@/server/catalog";
 
@@ -49,9 +49,14 @@ export async function SiteFooter() {
 
             <div className="mt-8 flex flex-col items-start gap-2 font-light text-paper/80">
               {contact.phone && (
-                <a href={`tel:${contact.phone}`} className="link-grow">
-                  {formatPhone(contact.phone)}
-                </a>
+                <>
+                  <a href={`tel:${contact.phone}`} className="link-grow">
+                    {formatPhone(contact.phone)}
+                  </a>
+                  <a href={whatsappUrl(contact.phone)} target="_blank" rel="noreferrer" className="link-grow">
+                    WhatsApp
+                  </a>
+                </>
               )}
               {contact.email && (
                 <a href={`mailto:${contact.email}`} className="link-grow break-all">

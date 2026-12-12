@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/site/button-link";
 import { MapFacade } from "@/components/site/map-facade";
 import { PageIntro } from "@/components/site/page-intro";
 import { weekRows } from "@/lib/hours";
-import { formatPhone } from "@/lib/phone";
+import { formatPhone, whatsappUrl } from "@/lib/phone";
 import { mapsUrl } from "@/lib/settings";
 import { getSettings } from "@/server/catalog";
 
@@ -78,11 +78,23 @@ export default async function ContactPage() {
             <h2 className="eyebrow font-sans">Scrivici</h2>
             <ul className="prose-body mt-5 flex flex-col items-start gap-1.5">
               {contact.phone && (
-                <li>
-                  <a href={`tel:${contact.phone}`} className="link-grow">
-                    {formatPhone(contact.phone)}
-                  </a>
-                </li>
+                <>
+                  <li>
+                    <a href={`tel:${contact.phone}`} className="link-grow">
+                      {formatPhone(contact.phone)}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={whatsappUrl(contact.phone)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="link-grow"
+                    >
+                      WhatsApp
+                    </a>
+                  </li>
+                </>
               )}
               {contact.email && (
                 <li>

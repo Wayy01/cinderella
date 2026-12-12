@@ -3,15 +3,15 @@ import Image from "next/image";
 import bags from "@/assets/salon/bags.jpg";
 import bottles from "@/assets/salon/bottles.jpg";
 import cards from "@/assets/salon/cards.jpg";
-import counter from "@/assets/salon/counter.jpg";
-import curtainChair from "@/assets/salon/curtain-chair.jpg";
 import deskDetail from "@/assets/salon/desk-detail.jpg";
 import niche from "@/assets/salon/niche.jpg";
 import nicheWide from "@/assets/salon/niche-wide.jpg";
 import overview from "@/assets/salon/overview.jpg";
+import serviceColore from "@/assets/salon/service-colore.jpg";
+import servicePiega from "@/assets/salon/service-piega.jpg";
+import serviceTrattamenti from "@/assets/salon/service-trattamenti.jpg";
 import shelves from "@/assets/salon/shelves.jpg";
 import towels from "@/assets/salon/towels.jpg";
-import washChairs from "@/assets/salon/wash-chairs.jpg";
 import washStation from "@/assets/salon/wash-station.jpg";
 import { BookingCta } from "@/components/site/booking-cta";
 import { ButtonLink, TextLink } from "@/components/site/button-link";
@@ -26,16 +26,16 @@ import { getCatalog, getSettings } from "@/server/catalog";
 
 const CATEGORY_IMAGES = {
   colore: {
-    image: counter,
-    alt: "Il bancone in rovere e la zona colore del salone",
+    image: serviceColore,
+    alt: "Capelli mossi con un balayage miele, visti di spalle",
   },
   "taglio-e-piega": {
-    image: overview,
-    alt: "La postazione di taglio con lo specchio e le tende di lino",
+    image: servicePiega,
+    alt: "Una piega a onde morbide su capelli castani con riflessi caramello",
   },
   trattamenti: {
-    image: washChairs,
-    alt: "Le poltrone lavatesta in pelle verde",
+    image: serviceTrattamenti,
+    alt: "Un siero e uno scrub Philip Martin's accanto a un asciugamano ricamato Cinderella's",
   },
 };
 const FALLBACK_IMAGE = {
@@ -100,14 +100,14 @@ export default async function HomePage() {
         }}
       />
 
-      {/* One sentence in three layouts: stacked on phones, beside the film on tablets, and from
-          xl split to either side of it, so the film is what the headline is read across. */}
+      {/* On phones the film carries the opening alone and the headline stays for screen readers.
+          Beside the film on tablets, and from xl split to either side of it. */}
       <section className="shell pt-28 pb-16 md:flex md:min-h-[100dvh] md:items-center md:pt-24 md:pb-14">
         <div className="hero w-full md:grid md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-[1fr_auto_auto_auto_1fr] md:gap-x-12 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:grid-rows-[auto_auto_minmax(2rem,1fr)_auto] xl:gap-x-(--film-gap)">
           <p className="eyebrow animate-fade md:col-start-1 md:row-start-2 xl:row-start-1">
             Salone di bellezza a Brescia
           </p>
-          <h1 className="hero-title display-xl mt-6 md:col-start-1 md:row-start-3 xl:col-span-full xl:row-span-full xl:mt-0 xl:grid xl:grid-cols-subgrid xl:grid-rows-subgrid">
+          <h1 className="hero-title display-xl max-md:sr-only md:col-start-1 md:mt-6 md:row-start-3 xl:col-span-full xl:row-span-full xl:mt-0 xl:grid xl:grid-cols-subgrid xl:grid-rows-subgrid">
             <span className="xl:row-start-2 xl:mt-6">
               <span className="xl:block xl:whitespace-nowrap">
                 <SplitWords load parts={["La bellezza"]} />
@@ -126,7 +126,7 @@ export default async function HomePage() {
             </span>
           </h1>
 
-          <HeroFilm className="mx-auto mt-12 w-full max-w-[26rem] md:col-start-2 md:row-span-full md:mx-0 md:mt-0 md:w-(--film-w) md:max-w-none md:self-center" />
+          <HeroFilm className="mx-auto mt-8 w-full max-w-[26rem] md:col-start-2 md:row-span-full md:mx-0 md:mt-0 md:w-(--film-w) md:max-w-none md:self-center" />
 
           <div className="mt-11 md:col-start-1 md:row-start-4 md:mt-7 xl:mt-0">
             <p className="lead max-w-[33rem] animate-fade [animation-delay:650ms]">
@@ -142,16 +142,12 @@ export default async function HomePage() {
       </section>
 
       <section className="shell py-24 lg:py-40">
-        <h2 className="display-lg max-w-[20ch]" data-reveal="words">
-          <SplitWords parts={["Appena varchi la soglia, lasci fuori", { em: "la fretta e il rumore." }]} />
-        </h2>
-
-        <div className="mt-14 grid gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-0">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-0">
           <div className="lg:col-span-5">
             <div data-reveal="image" className="relative aspect-[4/5] overflow-hidden">
               <Image
-                src={curtainChair}
-                alt="Tende di lino e porte in rovere accanto a una poltrona da taglio"
+                src={washStation}
+                alt="I due lavatesta davanti alle mensole illuminate con i prodotti"
                 fill
                 sizes="(min-width: 1024px) 36vw, 92vw"
                 className="drift object-cover"
@@ -190,7 +186,7 @@ export default async function HomePage() {
       </section>
 
       <section className="shell pb-24 lg:pb-40">
-        <h2 className="display-lg mb-12 lg:mb-20" data-reveal>
+        <h2 className="eyebrow mb-8 font-sans lg:mb-10" data-reveal>
           I nostri servizi
         </h2>
         <ServiceIndex
