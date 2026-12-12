@@ -51,7 +51,7 @@ export const DEFAULT_SETTINGS: SalonSettings = {
     autoConfirm: true,
   },
   contact: {
-    phone: "",
+    phone: "+393296481941",
     email: "silvatafa01@gmail.com",
     street: "Via Alessandro La Marmora 60",
     zip: "25124",
