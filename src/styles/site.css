@@ -16,6 +16,7 @@
   --color-stone: #50554b;
   --color-bronze: #855220;
   --color-gold: #c59a5f;
+  --color-cover: #e9dfd2;
   --color-line: rgb(32 39 31 / 0.14);
   --color-line-soft: rgb(32 39 31 / 0.07);
   --color-error: #9b3a2a;
@@ -294,29 +295,37 @@
     transform: none;
   }
 
-  /* The curtain is applied to the photo, not its frame: a frame clipped to nothing never
-     counts as "in view" for the observer, so it would stay hidden forever. */
+  /* Photos sit under a cover that slides off once the frame is on screen and the photo has
+     loaded. The photo itself is never clipped or hidden: browsers do not start loading a lazy
+     image they consider invisible, which made photos pop in after the reveal had finished. */
   .js [data-reveal="image"] {
     opacity: 1;
     transform: none;
   }
-  /* Stands in for the photo until it is revealed. */
-  .js [data-reveal="image"]:not(.no-scrollbar) {
-    background: color-mix(in srgb, var(--color-linen) 45%, transparent);
+  .js [data-reveal="image"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--color-cover);
+    transform-origin: 50% 100%;
+    transition: transform 1.1s var(--ease-inout);
+    transition-delay: calc(var(--i, 0) * 120ms);
   }
   .js [data-reveal="image"] img {
-    clip-path: inset(0 0 100% 0);
-    transform: scale(1.14);
+    transform: scale(1.12);
     /* opacity and scale stay listed so stacked photos (service list) can still cross-fade. */
     transition:
-      clip-path 1.4s var(--ease-inout),
-      transform 2s var(--ease-soft),
+      transform 1.8s var(--ease-soft),
       opacity 0.9s var(--ease-soft),
       scale 0.9s var(--ease-soft);
     transition-delay: calc(var(--i, 0) * 120ms);
   }
-  .js [data-reveal="image"].is-in img {
-    clip-path: inset(0 0 0 0);
+  .js [data-reveal="image"].is-in[data-ready]::after {
+    transform: scaleY(0);
+  }
+  .js [data-reveal="image"].is-in[data-ready] img {
     transform: scale(1);
   }
 

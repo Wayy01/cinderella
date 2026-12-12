@@ -74,13 +74,12 @@ export function Gallery({ title, items }: { title: string; items: GalleryItem[] 
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        // Revealed as one group, so photos further along the strip are ready before they are swiped to.
-        data-reveal="image"
         className="no-scrollbar mt-10 flex cursor-grab items-end gap-4 overflow-x-auto overscroll-x-contain bleed-x select-none active:cursor-grabbing lg:mt-14 lg:gap-6"
       >
         {items.map((item, i) => (
           <div
             key={item.image.src}
+            data-reveal="image"
             style={{ "--i": Math.min(i, 3) } as React.CSSProperties}
             className={`relative shrink-0 overflow-hidden ${shapes[item.shape]}`}
           >

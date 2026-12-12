@@ -132,6 +132,7 @@ export default async function HomePage() {
               src={towels}
               alt="Asciugamani ricamati con il logo Cinderella's"
               fill
+              loading="eager"
               sizes="15vw"
               className="object-cover"
             />

@@ -34,7 +34,9 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   images: {
-    formats: ["image/avif", "image/webp"],
+    // WebP only: photos are resized on first request, and AVIF takes several times longer to
+    // encode, which left the first visitor after a deploy looking at empty frames.
+    formats: ["image/webp"],
     qualities: [75, 85],
   },
   experimental: {
