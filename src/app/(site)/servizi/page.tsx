@@ -62,7 +62,7 @@ export default async function ServicesPage() {
                   style={{ "--i": i % 2 } as React.CSSProperties}
                   className="flex flex-col items-center text-center"
                 >
-                  <h3 className="font-display text-[clamp(1.85rem,1.4rem+1.5vw,2.6rem)] leading-[1.12] uppercase">
+                  <h3 className="font-display text-[clamp(1.85rem,1.4rem+1.5vw,2.6rem)] leading-[1.14] tracking-[0.035em] uppercase">
                     {service.name}
                   </h3>
                   <p className="mt-5 max-w-[30rem] text-[clamp(1.125rem,1.05rem+0.3vw,1.25rem)] leading-[1.7] text-stone">

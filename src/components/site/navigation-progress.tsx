@@ -20,6 +20,8 @@ export function NavigationProgress() {
       const link = (event.target as Element).closest("a");
       if (!link || link.target === "_blank" || link.origin !== location.origin) return;
       if (link.pathname === location.pathname) return;
+      // From here on, pages reached by a click play their entrance (see site.css).
+      document.documentElement.dataset.navigated = "";
       setPendingFrom(location.pathname);
     };
     document.addEventListener("click", onClick);

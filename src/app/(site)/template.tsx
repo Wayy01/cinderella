@@ -1,11 +1,6 @@
-import { ViewTransition } from "react";
-
-// A template is created afresh for every page, which is what lets the outgoing page fade
-// while the incoming one rises in (styles under "Page transitions" in site.css).
+// A template is created afresh for every page, so its entrance animation replays on each
+// navigation (see "Page entrance" in site.css). The outgoing page is simply replaced: keeping
+// it on screen to fade out made old content linger over the new page.
 export default function SiteTemplate({ children }: { children: React.ReactNode }) {
-  return (
-    <ViewTransition enter="page" exit="page" default="none">
-      <div>{children}</div>
-    </ViewTransition>
-  );
+  return <div className="page-enter">{children}</div>;
 }

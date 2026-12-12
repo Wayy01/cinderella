@@ -16,7 +16,10 @@ export function SiteHeader({ address, hoursSummary }: { address: string; hoursSu
   const pathname = usePathname();
   const sentinel = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  // The menu is open "on" a page. Arriving on another page closes it, so after a tap it keeps
+  // covering the screen until the new page is actually there, then lifts off it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
 
   useEffect(() => {
     const io = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting));
@@ -27,7 +30,7 @@ export function SiteHeader({ address, hoursSummary }: { address: string; hoursSu
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenOn(null);
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
@@ -40,8 +43,9 @@ export function SiteHeader({ address, hoursSummary }: { address: string; hoursSu
   // A link to the page you are already on is not a navigation, so nothing would move: take it
   // as "back to the top", which is what clicking the logo on the home page is expected to do.
   const follow = (href: string) => () => {
-    setOpen(false);
-    if (href === pathname) window.scrollTo({ top: 0, behavior: "smooth" });
+    if (href !== pathname) return;
+    setOpenOn(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -49,7 +53,6 @@ export function SiteHeader({ address, hoursSummary }: { address: string; hoursSu
       <div ref={sentinel} aria-hidden className="pointer-events-none absolute top-0 left-0 h-10 w-px" />
 
       <header
-        style={{ viewTransitionName: "site-header" }}
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ease-soft ${
           solid ? "border-b border-line bg-paper/85 backdrop-blur-md" : "border-b border-transparent"
         }`}
@@ -91,7 +94,7 @@ export function SiteHeader({ address, hoursSummary }: { address: string; hoursSu
               aria-expanded={open}
               aria-controls="menu-mobile"
               aria-label={open ? "Chiudi il menu" : "Apri il menu"}
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => setOpenOn(open ? null : pathname)}
               className="relative -mr-2.5 flex size-11 shrink-0 items-center justify-center lg:hidden"
             >
               <span
@@ -112,8 +115,8 @@ export function SiteHeader({ address, hoursSummary }: { address: string; hoursSu
       <div
         id="menu-mobile"
         inert={!open}
-        className={`fixed inset-0 z-40 flex flex-col bg-paper transition-[opacity,visibility] duration-500 ease-soft lg:hidden ${
-          open ? "visible opacity-100" : "invisible opacity-0"
+        className={`fixed inset-0 z-40 flex flex-col bg-paper transition-[opacity,visibility] ease-soft lg:hidden ${
+          open ? "visible opacity-100 duration-500" : "invisible opacity-0 duration-300"
         }`}
       >
         <nav
