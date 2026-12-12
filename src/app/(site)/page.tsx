@@ -16,6 +16,7 @@ import washStation from "@/assets/salon/wash-station.jpg";
 import { BookingCta } from "@/components/site/booking-cta";
 import { ButtonLink, TextLink } from "@/components/site/button-link";
 import { Gallery } from "@/components/site/gallery";
+import { HeroFilm } from "@/components/site/hero-film";
 import { ServiceIndex } from "@/components/site/service-index";
 import { SplitWords } from "@/components/site/split-words";
 import { VisitInfo } from "@/components/site/visit-info";
@@ -99,43 +100,43 @@ export default async function HomePage() {
         }}
       />
 
-      <section className="shell grid gap-12 pt-28 pb-16 lg:min-h-[100dvh] lg:grid-cols-12 lg:items-center lg:gap-0 lg:pt-24 lg:pb-12">
-        <div className="lg:col-span-7 lg:pr-12 xl:pr-24">
-          <p className="eyebrow animate-fade">Salone di bellezza a Brescia</p>
-          <h1 className="display-xl mt-6">
-            <SplitWords load parts={["La bellezza inizia da ciò che", { em: "sentiamo." }]} />
-          </h1>
-          <p className="lead mt-7 max-w-[33rem] animate-fade [animation-delay:650ms]">
-            Un rifugio di calma dove colore, taglio e cura della cute seguono il ritmo lento
-            dell&apos;ascolto.
+      {/* One sentence in three layouts: stacked on phones, beside the film on tablets, and from
+          xl split to either side of it, so the film is what the headline is read across. */}
+      <section className="shell pt-28 pb-16 md:flex md:min-h-[100dvh] md:items-center md:pt-24 md:pb-14">
+        <div className="hero w-full md:grid md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-[1fr_auto_auto_auto_1fr] md:gap-x-12 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:grid-rows-[auto_auto_minmax(2rem,1fr)_auto] xl:gap-x-(--film-gap)">
+          <p className="eyebrow animate-fade md:col-start-1 md:row-start-2 xl:row-start-1">
+            Salone di bellezza a Brescia
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5 animate-fade [animation-delay:800ms]">
-            <ButtonLink href="/prenota">Prenota un appuntamento</ButtonLink>
-            <TextLink href="/servizi">Scopri i servizi</TextLink>
-          </div>
-        </div>
+          <h1 className="hero-title display-xl mt-6 md:col-start-1 md:row-start-3 xl:col-span-full xl:row-span-full xl:mt-0 xl:grid xl:grid-cols-subgrid xl:grid-rows-subgrid">
+            <span className="xl:row-start-2 xl:mt-6">
+              <span className="xl:block xl:whitespace-nowrap">
+                <SplitWords load parts={["La bellezza"]} />
+              </span>
+              <span className="xl:block xl:whitespace-nowrap">
+                <SplitWords load start={2} parts={["inizia"]} />
+              </span>
+            </span>
+            <span className="xl:col-start-3 xl:row-span-full xl:self-center">
+              <span className="xl:block xl:whitespace-nowrap">
+                <SplitWords load start={3} parts={["da ciò che"]} />
+              </span>
+              <span className="xl:block xl:whitespace-nowrap">
+                <SplitWords load start={6} parts={[{ em: "sentiamo." }]} />
+              </span>
+            </span>
+          </h1>
 
-        <div className="relative lg:col-span-5 lg:col-start-8">
-          <div className="relative aspect-[4/5] animate-unveil overflow-hidden rounded-t-full [animation-delay:200ms] lg:aspect-auto lg:h-[min(78dvh,46rem)]">
-            <Image
-              src={washStation}
-              alt="La zona lavaggio del salone, con mensole illuminate e poltrone in pelle"
-              fill
-              preload
-              fetchPriority="high"
-              sizes="(min-width: 1024px) 36vw, 92vw"
-              className="animate-settle object-cover [animation-delay:200ms]"
-            />
-          </div>
-          <div className="absolute bottom-[9%] -left-[24%] hidden aspect-[4/5] w-[40%] animate-unveil overflow-hidden [animation-delay:700ms] xl:block">
-            <Image
-              src={towels}
-              alt="Asciugamani ricamati con il logo Cinderella's"
-              fill
-              loading="eager"
-              sizes="15vw"
-              className="object-cover"
-            />
+          <HeroFilm className="mx-auto mt-12 w-full max-w-[26rem] md:col-start-2 md:row-span-full md:mx-0 md:mt-0 md:w-(--film-w) md:max-w-none md:self-center" />
+
+          <div className="mt-11 md:col-start-1 md:row-start-4 md:mt-7 xl:mt-0">
+            <p className="lead max-w-[33rem] animate-fade [animation-delay:650ms]">
+              Un rifugio di calma dove colore, taglio e cura della cute seguono il ritmo lento
+              dell&apos;ascolto.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5 animate-fade [animation-delay:800ms]">
+              <ButtonLink href="/prenota">Prenota un appuntamento</ButtonLink>
+              <TextLink href="/servizi">Scopri i servizi</TextLink>
+            </div>
           </div>
         </div>
       </section>

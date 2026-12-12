@@ -147,6 +147,25 @@
     letter-spacing: -0.015em;
   }
 
+  /* Home hero. The film is sized from the screen height so the whole opening fits in one view.
+     From xl the headline splits to either side of it, set so its longest line fills a side column. */
+  @media (min-width: 48rem) {
+    .hero {
+      --film-w: min((100dvh - 9.5rem) * 2 / 3, 26rem, 38vw);
+    }
+  }
+  @media (min-width: 80rem) {
+    .hero {
+      container-type: inline-size;
+      --film-w: min((100dvh - 9.5rem) * 2 / 3, 28rem, 31vw);
+      --film-gap: clamp(2.5rem, 4vw, 4.5rem);
+    }
+    .hero-title {
+      /* The height cap keeps the left column from crowding on short laptop screens. */
+      font-size: min(((100cqi - var(--film-w)) / 2 - var(--film-gap)) / 5.15, 11.5dvh);
+    }
+  }
+
   .display-lg {
     font-family: var(--font-display);
     font-variation-settings: "opsz" 16;
