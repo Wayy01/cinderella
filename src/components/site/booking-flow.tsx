@@ -17,7 +17,7 @@ import {
   addMonths,
   daysInMonth,
   formatDate,
-  formatDuration,
+  formatServiceDuration,
   formatMinutes,
   formatPrice,
   salonNow,
@@ -309,7 +309,7 @@ export function BookingFlow({ catalog, hours, rules, closures, address, phone }:
                               </span>
                             </span>
                             <span className="flex shrink-0 flex-col items-end gap-1 pt-2 text-base whitespace-nowrap text-ink tabular-nums">
-                              <span>{formatDuration(s.durationMin)}</span>
+                              <span>{formatServiceDuration(s)}</span>
                               {priceLabel(s) && <span className="text-bronze">{priceLabel(s)}</span>}
                             </span>
                           </button>
@@ -582,7 +582,7 @@ export function BookingFlow({ catalog, hours, rules, closures, address, phone }:
                 </dd>
                 {service && (
                   <dd className="mt-1 text-base text-stone tabular-nums">
-                    {[formatDuration(service.durationMin), priceLabel(service)].filter(Boolean).join(", ")}
+                    {[formatServiceDuration(service), priceLabel(service)].filter(Boolean).join(", ")}
                   </dd>
                 )}
               </div>

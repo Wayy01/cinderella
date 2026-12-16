@@ -19,7 +19,7 @@ import { Gallery } from "@/components/site/gallery";
 import { HeroFilm } from "@/components/site/hero-film";
 import { ServiceIndex } from "@/components/site/service-index";
 import { SplitWords } from "@/components/site/split-words";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SERVICES_INTRO, SITE_NAME, SITE_URL } from "@/lib/site";
 import { formatMinutes } from "@/lib/time";
 import { getCatalog, getSettings } from "@/server/catalog";
 
@@ -129,7 +129,7 @@ export default async function HomePage() {
 
           <div className="mt-11 md:col-start-1 md:row-start-4 md:mt-7 xl:mt-0">
             <p className="lead max-w-[33rem] animate-fade [animation-delay:650ms]">
-              Un rifugio di calma dove colore, taglio e cura della cute seguono il ritmo lento
+              Un rifugio di calma dove luce, forma e benessere seguono il ritmo lento
               dell&apos;ascolto.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5 animate-fade [animation-delay:800ms]">
@@ -140,54 +140,82 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="shell py-24 lg:py-40">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-0">
-          <div className="lg:col-span-5">
-            <div data-reveal="image" className="relative aspect-[4/5] overflow-hidden">
-              <Image
-                src={washStation}
-                alt="I due lavatesta davanti alle mensole illuminate con i prodotti"
-                fill
-                sizes="(min-width: 1024px) 36vw, 92vw"
-                className="drift object-cover"
-              />
-            </div>
+      <div className="pt-12 lg:pt-20">
+        <Gallery
+          title="Il salone"
+          items={[
+            {
+              image: washStation,
+              alt: "I due lavatesta davanti alle mensole illuminate con i prodotti",
+              shape: "tall",
+            },
+            {
+              image: overview,
+              alt: "Vista d'insieme del salone con la postazione centrale",
+              shape: "wide",
+            },
+            {
+              image: nicheWide,
+              alt: "La parete curva con le tende e una nicchia ad arco",
+              shape: "tall",
+            },
+            {
+              image: towels,
+              alt: "Asciugamani ricamati con il logo Cinderella's",
+              shape: "tall",
+            },
+            {
+              image: shelves,
+              alt: "Mensole illuminate con i prodotti e il lavabo",
+              shape: "wide",
+            },
+            {
+              image: deskDetail,
+              alt: "Un dettaglio del bancone con il fermacarte Cinderella's",
+              shape: "tall",
+            },
+            {
+              image: cards,
+              alt: "I biglietti da visita in una teca di vetro e ottone",
+              shape: "tall",
+            },
+            {
+              image: niche,
+              alt: "Una nicchia ad arco illuminata, con una piccola scultura",
+              shape: "tall",
+            },
+          ]}
+        />
+        <div className="shell grid gap-6 pt-12 pb-24 lg:grid-cols-12 lg:gap-0 lg:pt-20 lg:pb-40">
+          <div className="prose-body space-y-6 lg:col-span-5 lg:col-start-2" data-reveal>
+            <p>
+              Il nostro salone è uno spazio accogliente dove ti accompagniamo a 360 gradi,
+              regalando a te e ai tuoi capelli un momento di vera quiete.
+            </p>
+            <p>
+              Non ci fermiamo solo alla bellezza e all’armonia della piega o del colore:
+              ci prendiamo cura in profondità della salute di cute e capelli.
+            </p>
           </div>
-
-          <div className="lg:col-span-5 lg:col-start-7 lg:pt-20">
-            <div className="prose-body max-w-[34rem] space-y-6" data-reveal>
-              <p>
-                Il nostro salone è un rifugio accogliente dove ti accompagniamo in ogni gesto, regalando a te
-                e ai tuoi capelli un momento di vera tranquillità.
-              </p>
-              <p>
-                Non ci fermiamo all&apos;armonia della piega o del colore: ci prendiamo cura in profondità
-                della salute di cute e capelli, con gesti lenti, ascolto e trattamenti mirati.
-              </p>
-            </div>
-            <div className="mt-9" data-reveal>
-              <TextLink href="/il-salone">Scopri il salone</TextLink>
-            </div>
-            <div
-              data-reveal="image"
-              className="relative mt-16 ml-auto aspect-[3/4] w-3/5 overflow-hidden lg:mt-24"
-            >
-              <Image
-                src={niche}
-                alt="Una nicchia ad arco illuminata, con una piccola scultura"
-                fill
-                sizes="(min-width: 1024px) 22vw, 55vw"
-                className="object-cover"
-              />
-            </div>
+          <div className="prose-body space-y-6 lg:col-span-5 lg:col-start-8" data-reveal>
+            <p>
+              Al nostro fianco abbiamo l’eccellenza Made in Italy di Philip Martin’s, con
+              formulazioni naturali e profumazioni avvolgenti che rispettano la pelle e
+              restituiscono luce, morbidezza e vitalità.
+            </p>
+            <p>Un momento tutto per te, fatto di relax, cura e semplicità.</p>
+            <TextLink href="/il-salone">Scopri il salone</TextLink>
           </div>
         </div>
-      </section>
+      </div>
 
       <section className="shell pb-24 lg:pb-40">
         <h2 className="eyebrow mb-8 font-sans lg:mb-10" data-reveal>
           I nostri servizi
         </h2>
+        <p className="lead mb-12 max-w-2xl lg:mb-16" data-reveal>
+          {SERVICES_INTRO}
+        </p>
         <ServiceIndex
           items={catalog.map((category) => ({
             slug: category.slug,
@@ -198,43 +226,7 @@ export default async function HomePage() {
         />
       </section>
 
-      <Gallery
-        title="Dentro il salone"
-        items={[
-          {
-            image: nicheWide,
-            alt: "La parete curva con le tende e una nicchia ad arco",
-            shape: "tall",
-          },
-          {
-            image: overview,
-            alt: "Vista d'insieme del salone con la postazione centrale",
-            shape: "wide",
-          },
-          {
-            image: towels,
-            alt: "Asciugamani ricamati con il logo Cinderella's",
-            shape: "tall",
-          },
-          {
-            image: shelves,
-            alt: "Mensole illuminate con i prodotti e il lavabo",
-            shape: "wide",
-          },
-          {
-            image: deskDetail,
-            alt: "Un dettaglio del bancone con il fermacarte Cinderella's",
-            shape: "tall",
-          },
-          {
-            image: cards,
-            alt: "I biglietti da visita in una teca di vetro e ottone",
-            shape: "tall",
-          },
-        ]}
-      />
-
-      <section className="mt-24 bg-sand lg:mt-40">
+      <section className="bg-sand">
         <div className="shell grid gap-14 py-24 lg:grid-cols-12 lg:items-center lg:gap-0 lg:py-36">
           <div className="lg:col-span-5">
             <p className="eyebrow" data-reveal>

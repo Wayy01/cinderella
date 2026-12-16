@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookingCta } from "@/components/site/booking-cta";
 import { PageIntro } from "@/components/site/page-intro";
-import { formatDuration, formatPrice } from "@/lib/time";
+import { SERVICES_INTRO } from "@/lib/site";
+import { formatServiceDuration, formatPrice } from "@/lib/time";
 import { getCatalog } from "@/server/catalog";
 
 export const metadata: Metadata = {
@@ -20,9 +21,9 @@ export default async function ServicesPage() {
     // Solid sheet: on a page that is mostly reading, the column lines must not run through the text.
     <div className="bg-paper">
       <PageIntro
-        eyebrow="Servizi"
-        title={["Colore, taglio", { em: "e cura" }]}
-        lead="Ogni servizio nasce da una consulenza: ascoltiamo, osserviamo e scegliamo insieme il percorso più adatto ai tuoi capelli."
+        eyebrow="Cinderella’s Beauty Salon"
+        title={["I nostri", { em: "servizi" }]}
+        lead={SERVICES_INTRO}
       />
 
       <nav aria-label="Categorie" className="shell flex flex-wrap gap-3 pb-14 lg:pb-20">
@@ -71,7 +72,7 @@ export default async function ServicesPage() {
                   <p className="mt-7 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[1.0625rem] text-ink tabular-nums">
                     <span className="inline-flex items-center gap-2">
                       <ClockIcon size={18} className="text-bronze" aria-hidden />
-                      {formatDuration(service.durationMin)}
+                      {formatServiceDuration(service)}
                     </span>
                     {service.priceCents !== null && (
                       <>

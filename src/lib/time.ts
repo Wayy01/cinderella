@@ -95,6 +95,12 @@ export function formatDuration(minutes: number): string {
   return m === 0 ? `${h} h` : `${h} h ${m} min`;
 }
 
+// Reserve the full five hours while showing clients the expected range.
+export function formatServiceDuration(service: { slug: string; durationMin: number }): string {
+  if (service.slug === "radiance-blonde" && service.durationMin === 300) return "4–5 h";
+  return formatDuration(service.durationMin);
+}
+
 export function formatPrice(cents: number, locale = "it-IT"): string {
   return new Intl.NumberFormat(locale, {
     style: "currency",

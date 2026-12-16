@@ -27,14 +27,14 @@ const catalog = [
         name: "Gloss e tonalizzanti",
         durationMin: 45,
         description:
-          "Un velo di colore che ravviva i riflessi e regala brillantezza. Toni caldi, freddi o naturali, scelti per valorizzare l'incarnato senza appesantire il capello.",
+          "Un velo di colore che ravviva i riflessi e regala brillantezza. Toni caldi, freddi o naturali, scelti per valorizzare l'incarnato senza stressare il capello.",
       },
       {
         slug: "color-contouring",
         name: "Color contouring",
         durationMin: 150,
         description:
-          "Luci e ombre disposte attorno al viso per addolcire i lineamenti e dare equilibrio al taglio. Un colore pensato su misura, mai uguale a un altro.",
+          "Luci e ombre disposte attorno al viso per addolcire i lineamenti e dare equilibrio al taglio. Un colore pensato su misura.",
       },
       {
         slug: "copertura-professionale",
@@ -42,6 +42,13 @@ const catalog = [
         durationMin: 90,
         description:
           "Colore pieno e uniforme dalla radice alle punte. Per coprire i capelli bianchi o rinnovare la base con un risultato naturale e luminoso.",
+      },
+      {
+        slug: "radiance-blonde",
+        name: "Radiance Blonde",
+        durationMin: 300,
+        description:
+          "Sfumature impercettibili per un biondo pieno, luminoso e senza stacchi di ricrescita.",
       },
     ],
   },
@@ -52,10 +59,10 @@ const catalog = [
     services: [
       {
         slug: "taglio-su-misura",
-        name: "Taglio su misura",
+        name: "Taglio",
         durationMin: 45,
         description:
-          "Ascoltiamo come vivi i tuoi capelli prima di prendere le forbici. Che sia una spuntata o un cambio deciso, il taglio segue la tua forma e le tue abitudini.",
+          "Che sia un taglio netto o solo una spuntata, daremo forma a ogni tua esigenza.",
       },
       {
         slug: "piega",
@@ -82,21 +89,21 @@ const catalog = [
   {
     slug: "trattamenti",
     name: "Trattamenti",
-    description: "Rituali Philip Martin's per la salute della cute e la bellezza delle lunghezze.",
+    description: "Rituali botanici Philip Martin’s: benessere puro per la cute, luce e morbidezza per le lunghezze.",
     services: [
       {
         slug: "rituale-cute",
-        name: "Rituale cute",
+        name: "Oxygen Hair Spa",
         durationMin: 45,
         description:
-          "Un trattamento mirato per riequilibrare la cute: detersione delicata, massaggio lento e attivi di origine naturale. La base di ogni capello sano.",
+          "Trattamento ossigenante su misura per riequilibrare la cute secca, grassa o con forfora. Purifica con delicatezza, lenisce e ridona respiro e vitalità alle radici.",
       },
       {
         slug: "ricostruzione-profonda",
-        name: "Ricostruzione profonda",
+        name: "FILL — Philip Martin’s",
         durationMin: 45,
         description:
-          "Nutrimento intenso per capelli sfibrati o trattati. Restituisce corpo, elasticità e morbidezza dalle radici alle punte.",
+          "Trattamento rimpolpante a base di attivi botanici che ridona materia, corpo ed elasticità alla fibra. I capelli ritrovano subito pienezza, forza e una morbidezza setosa dalle radici alle punte.",
       },
       {
         slug: "rituale-lucentezza",

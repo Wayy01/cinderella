@@ -15,6 +15,13 @@
       "when": 1797036903409,
       "tag": "0001_pale_diamondback",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797437204484,
+      "tag": "0002_salon_catalog",
+      "breakpoints": true
     }
   ]
 }
