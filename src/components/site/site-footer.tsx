@@ -123,7 +123,7 @@ export async function SiteFooter() {
         <Wordmark className="mt-20 h-auto w-full text-paper/90 lg:mt-28" />
 
         <div className="mt-10 flex flex-col gap-3 border-t border-paper/15 pt-6 text-xs leading-relaxed font-light text-paper/70 sm:flex-row sm:items-center sm:justify-between">
-          <p>Cinderella&apos;s Beauty Salon di Silva Tafa. P.IVA 04816390985</p>
+          <p>Cinderella&apos;s Hair Salon di Silva Tafa. P.IVA 04816390985</p>
           <Link href="/privacy" className="link-grow self-start">
             Privacy e cookie
           </Link>

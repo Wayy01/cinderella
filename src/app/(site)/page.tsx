@@ -59,7 +59,7 @@ export default async function HomePage() {
     name: SITE_NAME,
     url: SITE_URL,
     image: `${SITE_URL}${washStation.src}`,
-    description: "Salone di bellezza a Brescia: colore, taglio, piega e trattamenti per cute e capelli.",
+    description: "Hair Salon a Brescia: colore, taglio, piega e trattamenti per cute e capelli.",
     address: {
       "@type": "PostalAddress",
       streetAddress: contact.street,
@@ -104,7 +104,7 @@ export default async function HomePage() {
       <section className="shell pt-28 pb-16 md:flex md:min-h-[100dvh] md:items-center md:pt-24 md:pb-14">
         <div className="hero w-full md:grid md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-[1fr_auto_auto_auto_1fr] md:gap-x-12 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:grid-rows-[auto_auto_minmax(2rem,1fr)_auto] xl:gap-x-(--film-gap)">
           <p className="eyebrow animate-fade md:col-start-1 md:row-start-2 xl:row-start-1">
-            Salone di bellezza a Brescia
+            Hair Salon a Brescia
           </p>
           <h1 className="hero-title display-xl max-md:sr-only md:col-start-1 md:mt-6 md:row-start-3 xl:col-span-full xl:row-span-full xl:mt-0 xl:grid xl:grid-cols-subgrid xl:grid-rows-subgrid">
             <span className="xl:row-start-2 xl:mt-6">

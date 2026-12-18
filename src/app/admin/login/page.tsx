@@ -24,7 +24,7 @@ export default function LoginPage({ searchParams }: PageProps<"/admin/login">) {
           <span className="flex size-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
             <Monogram className="h-8 w-auto" />
           </span>
-          <p className="text-sm font-medium text-muted-foreground">Cinderella&apos;s Beauty Salon</p>
+          <p className="text-sm font-medium text-muted-foreground">Cinderella&apos;s Hair Salon</p>
         </div>
         <Suspense fallback={<div className="h-80 animate-pulse rounded-xl border bg-card" />}>
           <LocalisedForm searchParams={searchParams} />

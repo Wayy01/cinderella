@@ -12,7 +12,7 @@ export function MapFacade({ query }: { query: string }) {
     <div className="relative aspect-[4/5] overflow-hidden bg-sand sm:aspect-[16/9] lg:aspect-[16/7]">
       {shown ? (
         <iframe
-          title="Mappa: Cinderella's Beauty Salon"
+          title="Mappa: Cinderella's Hair Salon"
           src={`https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"

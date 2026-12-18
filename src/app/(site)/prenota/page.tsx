@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/prenota" },
   title: "Prenota",
   description:
-    "Prenota online il tuo appuntamento da Cinderella's Beauty Salon a Brescia: scegli il servizio, il giorno e l'orario che preferisci.",
+    "Prenota online il tuo appuntamento da Cinderella's Hair Salon a Brescia: scegli il servizio, il giorno e l'orario che preferisci.",
 };
 
 export default async function BookingPage() {

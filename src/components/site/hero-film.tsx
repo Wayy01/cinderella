@@ -1,45 +1,59 @@
 "use client";
 
-import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
+import { PauseIcon, PlayIcon, SpeakerHighIcon, SpeakerSlashIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import welcome from "@/assets/salon/welcome.jpg";
 
+const controlClass =
+  "flex size-11 items-center justify-center rounded-full bg-paper/85 text-ink backdrop-blur-sm transition-[background-color,transform] duration-500 ease-soft hover:bg-paper active:scale-95";
+
 /**
- * The salon's welcome film in an arched frame: silent, looping, and running only while it is on
- * screen. Its first frame sits underneath as a photo, so the arch is never empty while the film
+ * The salon's welcome film loops with sound when allowed and runs only while it is on
+ * screen. An opening frame sits underneath as a photo, so the arch is never empty while the film
  * loads and stays a still for visitors who ask for reduced motion.
  */
 export function HeroFilm({ className = "" }: { className?: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const held = useRef(false);
+  const [muted, setMuted] = useState(false);
   const [playing, setPlaying] = useState(false);
-
-  // Browsers may refuse to start a film on their own (iOS in Low Power Mode) and reject a start
-  // that a pause cuts short. Either way the still stays up and the button can start it.
-  const play = () => video.current!.play().catch(() => {});
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       held.current = true;
       return;
     }
+    const film = video.current!;
+    let visible = false;
     const io = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) video.current!.pause();
-      else if (!held.current) play();
+      visible = entry.isIntersecting;
+      if (!visible) return film.pause();
+      if (held.current) return;
+
+      film.play().catch((error) => {
+        // Retry silently only when the browser blocks audible autoplay.
+        if (error.name !== "NotAllowedError" || film.muted || !visible || held.current) return;
+        film.muted = true;
+        setMuted(true);
+        film.play().catch(() => {});
+      });
     });
-    io.observe(video.current!);
-    return () => io.disconnect();
+    io.observe(film);
+    return () => {
+      visible = false;
+      io.disconnect();
+    };
   }, []);
 
   const toggle = () => {
     held.current = playing;
     if (playing) video.current!.pause();
-    else play();
+    else video.current!.play().catch(() => {});
   };
 
   return (
-    <div className={`relative aspect-[2/3] p-3 ${className}`}>
+    <div className={`relative aspect-[9/16] p-3 ${className}`}>
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 animate-fade rounded-t-full border border-gold/60 [animation-delay:1000ms]"
@@ -48,7 +62,7 @@ export function HeroFilm({ className = "" }: { className?: string }) {
         <div className="absolute inset-0 animate-settle [animation-delay:200ms]">
           <Image
             src={welcome}
-            alt="La porta a vetri del salone si apre sull'interno illuminato"
+            alt="Una donna apre la porta a vetri del salone"
             fill
             preload
             fetchPriority="high"
@@ -57,25 +71,35 @@ export function HeroFilm({ className = "" }: { className?: string }) {
           />
           <video
             ref={video}
-            src="/video/welcome.mp4"
-            muted
+            src="/video/donna.mp4"
+            muted={muted}
             loop
             playsInline
             preload="none"
-            aria-hidden
+            aria-label="Visita guidata del salone"
             onPlaying={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
             className="absolute inset-0 size-full object-cover"
           />
         </div>
-        <button
-          type="button"
-          onClick={toggle}
-          aria-label={playing ? "Metti in pausa il video" : "Riproduci il video"}
-          className="absolute right-4 bottom-4 flex size-11 animate-fade items-center justify-center rounded-full bg-paper/85 text-ink backdrop-blur-sm transition-[background-color,transform] duration-500 ease-soft [animation-delay:1400ms] hover:bg-paper active:scale-[0.96]"
-        >
-          {playing ? <PauseIcon size={15} weight="fill" /> : <PlayIcon size={15} weight="fill" />}
-        </button>
+        <div className="absolute right-4 bottom-4 flex animate-fade gap-2 [animation-delay:1400ms]">
+          <button
+            type="button"
+            onClick={() => setMuted(!muted)}
+            aria-label={muted ? "Attiva l’audio" : "Disattiva l’audio"}
+            className={controlClass}
+          >
+            {muted ? <SpeakerSlashIcon size={18} /> : <SpeakerHighIcon size={18} />}
+          </button>
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={playing ? "Metti in pausa il video" : "Riproduci il video"}
+            className={controlClass}
+          >
+            {playing ? <PauseIcon size={15} weight="fill" /> : <PlayIcon size={15} weight="fill" />}
+          </button>
+        </div>
       </div>
     </div>
   );

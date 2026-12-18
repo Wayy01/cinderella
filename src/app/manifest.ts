@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE_NAME,
     short_name: "Cinderella's",
-    description: "Salone di bellezza a Brescia. Prenota online il tuo appuntamento.",
+    description: "Hair Salon a Brescia. Prenota online il tuo appuntamento.",
     lang: "it",
     start_url: "/",
     display: "standalone",

@@ -65,6 +65,6 @@ export const DEFAULT_SETTINGS: SalonSettings = {
 export const WEEKDAYS_IT = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"];
 
 export function mapsUrl(contact: ContactInfo): string {
-  const query = `Cinderella's Beauty Salon, ${contact.street}, ${contact.zip} ${contact.city}`;
+  const query = `Cinderella's Hair Salon, ${contact.street}, ${contact.zip} ${contact.city}`;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }

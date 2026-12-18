@@ -12,7 +12,7 @@ const bodoni = Bodoni_Moda({
 const jost = Jost({ subsets: ["latin"], variable: "--font-jost" });
 
 export const metadata: Metadata = {
-  title: "Pagina non trovata | Cinderella's Beauty Salon",
+  title: "Pagina non trovata | Cinderella's Hair Salon",
 };
 
 export default function GlobalNotFound() {

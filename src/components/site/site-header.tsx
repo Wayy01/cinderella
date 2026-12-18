@@ -60,7 +60,7 @@ export function SiteHeader({ address, hoursSummary }: { address: string; hoursSu
         <div className="shell flex h-16 items-center justify-between gap-3 sm:gap-6 lg:h-20">
           <Link
             href="/"
-            aria-label="Cinderella's Beauty Salon, pagina iniziale"
+            aria-label="Cinderella's Hair Salon, pagina iniziale"
             onClick={follow("/")}
             className="relative z-10 shrink-0 text-ink"
           >

@@ -27,8 +27,8 @@ const jost = Jost({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Cinderella's Beauty Salon | Parrucchiere a Brescia",
-    template: "%s | Cinderella's Beauty Salon",
+    default: "Cinderella's Hair Salon | Parrucchiere a Brescia",
+    template: "%s | Cinderella's Hair Salon",
   },
   description:
     "Un rifugio di calma a Brescia. Colore, taglio, piega e trattamenti per cute e capelli con i prodotti Philip Martin's. Prenota online il tuo appuntamento.",

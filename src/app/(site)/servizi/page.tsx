@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/servizi" },
   title: "Servizi",
   description:
-    "Balayage, gloss, color contouring, taglio, piega e trattamenti per cute e capelli. Scopri i servizi di Cinderella's Beauty Salon a Brescia e prenota online.",
+    "Balayage, gloss, color contouring, taglio, piega e trattamenti per cute e capelli. Scopri i servizi di Cinderella's Hair Salon a Brescia e prenota online.",
 };
 
 export default async function ServicesPage() {
@@ -21,7 +21,7 @@ export default async function ServicesPage() {
     // Solid sheet: on a page that is mostly reading, the column lines must not run through the text.
     <div className="bg-paper">
       <PageIntro
-        eyebrow="Cinderella’s Beauty Salon"
+        eyebrow="Cinderella’s Hair Salon"
         title={["I nostri", { em: "servizi" }]}
         lead={SERVICES_INTRO}
       />

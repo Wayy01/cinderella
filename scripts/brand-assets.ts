@@ -50,7 +50,7 @@ async function socialPreview() {
   const logo = `<svg xmlns="http://www.w3.org/2000/svg" width="${panel}" height="${height}">
     ${piece(LOGO_MONOGRAM, (panel - 92) / 2, 168, 92, BRONZE)}
     ${piece(LOGO_WORDMARK, left, 330, wordmark, INK)}
-    ${piece(LOGO_TAGLINE, (panel - 180) / 2, 418, 180, INK)}
+    ${piece(LOGO_TAGLINE, (panel - 140) / 2, 418, 140, INK)}
   </svg>`;
 
   return sharp({ create: { width, height, channels: 3, background: PAPER } })

@@ -151,13 +151,13 @@
      From xl the headline splits to either side of it, set so its longest line fills a side column. */
   @media (min-width: 48rem) {
     .hero {
-      --film-w: min((100dvh - 9.5rem) * 2 / 3, 26rem, 38vw);
+      --film-w: min((100dvh - 9.5rem) * 9 / 16, 26rem, 38vw);
     }
   }
   @media (min-width: 80rem) {
     .hero {
       container-type: inline-size;
-      --film-w: min((100dvh - 9.5rem) * 2 / 3, 28rem, 31vw);
+      --film-w: min((100dvh - 9.5rem) * 9 / 16, 28rem, 31vw);
       --film-gap: clamp(2.5rem, 4vw, 4.5rem);
     }
     .hero-title {

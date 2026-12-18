@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contatti" },
   title: "Contatti",
   description:
-    "Cinderella's Beauty Salon è a Brescia, in Via Alessandro La Marmora 60. Orari di apertura, indicazioni e prenotazione online.",
+    "Cinderella's Hair Salon è a Brescia, in Via Alessandro La Marmora 60. Orari di apertura, indicazioni e prenotazione online.",
 };
 
 export default async function ContactPage() {

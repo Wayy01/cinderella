@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/il-salone" },
   title: "Il Salone",
   description:
-    "Tende di lino, rovere e luce morbida: scopri Cinderella's Beauty Salon a Brescia, un rifugio dove ascolto, gesti lenti e cura profonda guidano ogni appuntamento.",
+    "Tende di lino, rovere e luce morbida: scopri Cinderella's Hair Salon a Brescia, un rifugio dove ascolto, gesti lenti e cura profonda guidano ogni appuntamento.",
 };
 
 const PRINCIPLES = [
@@ -35,7 +35,7 @@ export default function SalonPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Cinderella's Beauty Salon"
+        eyebrow="Cinderella's Hair Salon"
         title={["Il", { em: "Salone" }]}
         lead="Un rifugio accogliente a Brescia, dove il tempo rallenta e ogni gesto è dedicato a te e ai tuoi capelli."
       />

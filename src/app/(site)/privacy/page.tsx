@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
   title: "Privacy e cookie",
   description:
-    "Informativa sul trattamento dei dati personali e sull'uso dei cookie di Cinderella's Beauty Salon.",
+    "Informativa sul trattamento dei dati personali e sull'uso dei cookie di Cinderella's Hair Salon.",
 };
 
 export default async function PrivacyPage() {
@@ -20,7 +20,7 @@ export default async function PrivacyPage() {
           <section>
             <h2>Titolare del trattamento</h2>
             <p>
-              Cinderella&apos;s Beauty Salon di Silva Tafa, {contact.street}, {contact.zip} {contact.city} (
+              Cinderella&apos;s Hair Salon di Silva Tafa, {contact.street}, {contact.zip} {contact.city} (
               {contact.province}). P.IVA 04816390985.
               {contact.email && (
                 <>
