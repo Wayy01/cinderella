@@ -46,6 +46,9 @@ const nextConfig: NextConfig = {
       allowedOrigins: process.env.SITE_URL ? [new URL(process.env.SITE_URL).host] : [],
     },
   },
+  async redirects() {
+    return [{ source: "/prenota", destination: "/contatti", permanent: true }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

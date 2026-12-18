@@ -17,6 +17,7 @@ export function formatPhone(e164: string): string {
   return e164;
 }
 
-export function whatsappUrl(e164: string): string {
-  return `https://wa.me/${e164.replace("+", "")}`;
+export function whatsappUrl(e164: string, message?: string): string {
+  const url = `https://wa.me/${e164.replace("+", "")}`;
+  return message ? `${url}?text=${encodeURIComponent(message)}` : url;
 }

@@ -11,6 +11,5 @@ export const SITE_PAGES = [
   "/servizi",
   "/philip-martins",
   "/contatti",
-  "/prenota",
   "/privacy",
 ];

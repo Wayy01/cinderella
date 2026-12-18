@@ -37,10 +37,6 @@ export function addDays(date: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-export function diffDays(from: string, to: string): number {
-  return Math.round((utc(to).getTime() - utc(from).getTime()) / 86_400_000);
-}
-
 /** 0 = Monday … 6 = Sunday, matching how Italian calendars start the week. */
 export function weekdayIndex(date: string): number {
   return (utc(date).getUTCDay() + 6) % 7;
@@ -52,19 +48,6 @@ export function startOfWeek(date: string): string {
 
 export function startOfMonth(date: string): string {
   return `${date.slice(0, 7)}-01`;
-}
-
-export function addMonths(date: string, months: number): string {
-  const d = utc(startOfMonth(date));
-  d.setUTCMonth(d.getUTCMonth() + months);
-  return d.toISOString().slice(0, 10);
-}
-
-export function daysInMonth(date: string): number {
-  const d = utc(startOfMonth(date));
-  d.setUTCMonth(d.getUTCMonth() + 1);
-  d.setUTCDate(0);
-  return d.getUTCDate();
 }
 
 export function formatMinutes(minutes: number): string {

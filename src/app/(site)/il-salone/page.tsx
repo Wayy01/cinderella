@@ -5,9 +5,9 @@ import deskDetail from "@/assets/salon/desk-detail.jpg";
 import overview from "@/assets/salon/overview.jpg";
 import passage from "@/assets/salon/passage.jpg";
 import washChairs from "@/assets/salon/wash-chairs.jpg";
-import { BookingCta } from "@/components/site/booking-cta";
 import { PageIntro } from "@/components/site/page-intro";
 import { SplitWords } from "@/components/site/split-words";
+import { WhatsAppCta } from "@/components/site/whatsapp-cta";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/il-salone" },
@@ -148,7 +148,7 @@ export default function SalonPage() {
         </div>
       </section>
 
-      <BookingCta eyebrow="Ti aspettiamo" />
+      <WhatsAppCta />
     </>
   );
 }

@@ -28,13 +28,6 @@ export function reset(key: string): void {
   buckets.delete(key);
 }
 
-/** Counts the call and reports whether it is still within the limit. */
-export function allow(key: string, limit: number, windowMs: number): boolean {
-  if (isLimited(key, limit)) return false;
-  hit(key, windowMs);
-  return true;
-}
-
 /**
  * Address of the caller as seen by the reverse proxy in front of the app.
  * The proxy appends to X-Forwarded-For, so only the last entry can be trusted:

@@ -9,13 +9,13 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { formatPhone } from "@/lib/phone";
-import type { BookingRules, ContactInfo, DayHours } from "@/lib/settings";
+import type { AgendaSettings, ContactInfo, DayHours } from "@/lib/settings";
 import { formatDate, formatMinutes, parseMinutes } from "@/lib/time";
 import {
   addClosure,
   changePassword,
   deleteClosure,
-  saveBookingRules,
+  saveAgendaSettings,
   saveContact,
   saveDisplayName,
   saveHours,
@@ -230,29 +230,21 @@ export function ClosuresForm({
 }
 
 const INTERVALS = [15, 20, 30, 45, 60] as const;
-const LEADS = [0, 30, 60, 120, 180, 240, 720, 1440, 2880];
 
-export function BookingRulesForm({ initial }: { initial: BookingRules }) {
+export function AgendaSettingsForm({ initial }: { initial: AgendaSettings }) {
   const { t } = useI18n();
   const [rules, setRules] = useState(initial);
   const { pending, save } = useSave();
 
-  const lead = (minutes: number) => {
-    if (minutes === 0) return t.settings.minLeadNone;
-    if (minutes < 60) return `${minutes} min`;
-    const hours = minutes / 60;
-    return `${hours} ${hours === 1 ? t.settings.hour : t.settings.hours}`;
-  };
-
   const onSubmit = (event: FormEvent) => {
     event.preventDefault();
-    save(() => saveBookingRules(rules));
+    save(() => saveAgendaSettings(rules));
   };
 
   return (
     <form onSubmit={onSubmit} className="grid gap-5">
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="grid gap-2">
+        <div className="grid content-start gap-2">
           <Label htmlFor="rule-interval">{t.settings.slotInterval}</Label>
           <Select
             value={String(rules.slotInterval)}
@@ -267,26 +259,6 @@ export function BookingRulesForm({ initial }: { initial: BookingRules }) {
                   {minutes} min
                 </SelectItem>
               ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <div className="grid gap-2">
-          <Label htmlFor="rule-lead">{t.settings.minLead}</Label>
-          <Select
-            value={String(rules.minLeadMinutes)}
-            onValueChange={(v) => setRules({ ...rules, minLeadMinutes: Number(v) })}
-          >
-            <SelectTrigger id="rule-lead" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {[...new Set([...LEADS, rules.minLeadMinutes])]
-                .sort((a, b) => a - b)
-                .map((minutes) => (
-                  <SelectItem key={minutes} value={String(minutes)}>
-                    {lead(minutes)}
-                  </SelectItem>
-                ))}
             </SelectContent>
           </Select>
         </div>
@@ -307,31 +279,6 @@ export function BookingRulesForm({ initial }: { initial: BookingRules }) {
             {t.settings.capacityHint}
           </p>
         </div>
-        <div className="grid content-start gap-2">
-          <Label htmlFor="rule-days">{t.settings.maxDays}</Label>
-          <Input
-            id="rule-days"
-            type="number"
-            inputMode="numeric"
-            min={1}
-            max={365}
-            value={rules.maxDaysAhead}
-            onChange={(e) => setRules({ ...rules, maxDaysAhead: Number(e.target.value) })}
-            required
-          />
-        </div>
-      </div>
-
-      <div className="flex items-start justify-between gap-4 rounded-lg border px-3 py-3">
-        <div>
-          <Label htmlFor="rule-auto">{t.settings.autoConfirm}</Label>
-          <p className="mt-1 text-xs text-muted-foreground">{t.settings.autoConfirmHint}</p>
-        </div>
-        <Switch
-          id="rule-auto"
-          checked={rules.autoConfirm}
-          onCheckedChange={(autoConfirm) => setRules({ ...rules, autoConfirm })}
-        />
       </div>
       <SaveButton pending={pending} />
     </form>

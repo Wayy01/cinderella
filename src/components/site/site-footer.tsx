@@ -11,7 +11,6 @@ const NAV = [
   { href: "/servizi", label: "Servizi" },
   { href: "/philip-martins", label: "Philip Martin's" },
   { href: "/contatti", label: "Contatti" },
-  { href: "/prenota", label: "Prenota" },
 ];
 
 const heading = "font-sans text-[0.7rem] font-medium uppercase tracking-[0.26em] text-gold";

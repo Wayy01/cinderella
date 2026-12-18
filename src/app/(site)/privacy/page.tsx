@@ -38,9 +38,9 @@ export default async function PrivacyPage() {
           <section>
             <h2>Quali dati raccogliamo</h2>
             <p>
-              Quando prenoti un appuntamento dal sito ti chiediamo nome, cognome e numero di telefono, oltre
-              alle eventuali note che decidi di aggiungere. Registriamo inoltre il servizio, il giorno e
-              l&apos;orario scelti.
+              I link a WhatsApp aprono una chat con il salone. Scegli tu se inviare il messaggio.
+              Quando ci contatti per un appuntamento, riceviamo i tuoi recapiti e le informazioni che
+              ci comunichi, come il servizio richiesto, il giorno e l&apos;orario che preferisci.
             </p>
           </section>
 
@@ -75,8 +75,8 @@ export default async function PrivacyPage() {
           <section>
             <h2>Cookie</h2>
             <p>
-              Questo sito non utilizza cookie di profilazione né strumenti di tracciamento, e durante la
-              navigazione e la prenotazione non salva alcun cookie sul tuo dispositivo. La mappa nella pagina
+              Questo sito non utilizza cookie di profilazione né strumenti di tracciamento e durante la
+              navigazione non salva alcun cookie sul tuo dispositivo. La mappa nella pagina
               Contatti viene caricata da Google Maps solo se scegli di visualizzarla: in quel caso Google può
               impostare i propri cookie secondo la sua informativa.
             </p>

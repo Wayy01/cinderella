@@ -1,21 +1,21 @@
 import { ArrowRightIcon, ClockIcon } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { BookingCta } from "@/components/site/booking-cta";
 import { PageIntro } from "@/components/site/page-intro";
+import { WhatsAppCta } from "@/components/site/whatsapp-cta";
+import { whatsappUrl } from "@/lib/phone";
 import { SERVICES_INTRO } from "@/lib/site";
 import { formatServiceDuration, formatPrice } from "@/lib/time";
-import { getCatalog } from "@/server/catalog";
+import { getCatalog, getSettings } from "@/server/catalog";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/servizi" },
   title: "Servizi",
   description:
-    "Balayage, gloss, color contouring, taglio, piega e trattamenti per cute e capelli. Scopri i servizi di Cinderella's Hair Salon a Brescia e prenota online.",
+    "Balayage, gloss, color contouring, taglio, piega e trattamenti per cute e capelli. Scopri i servizi di Cinderella's Hair Salon a Brescia e scrivici su WhatsApp.",
 };
 
 export default async function ServicesPage() {
-  const catalog = await getCatalog();
+  const [catalog, { contact }] = await Promise.all([getCatalog(), getSettings()]);
 
   return (
     // Solid sheet: on a page that is mostly reading, the column lines must not run through the text.
@@ -84,18 +84,25 @@ export default async function ServicesPage() {
                       </>
                     )}
                   </p>
-                  <Link
-                    href={`/prenota?servizio=${service.slug}`}
-                    aria-label={`Prenota ${service.name}`}
-                    className="group mt-6 inline-flex h-12 items-center gap-2.5 rounded-full border border-ink/25 px-6 text-[0.78rem] font-medium tracking-[0.16em] text-ink uppercase transition-[background-color,border-color,color,transform] duration-500 ease-soft hover:border-ink hover:bg-ink hover:text-paper active:scale-[0.98]"
-                  >
-                    Prenota
-                    <ArrowRightIcon
-                      size={15}
-                      className="transition-transform duration-500 ease-soft group-hover:translate-x-1"
-                      aria-hidden
-                    />
-                  </Link>
+                  {contact.phone && (
+                    <a
+                      href={whatsappUrl(
+                        contact.phone,
+                        `Buongiorno, mi interessa il servizio “${service.name}”. Quando avete disponibilità?`,
+                      )}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Chiedi su WhatsApp la disponibilità per ${service.name}`}
+                      className="group mt-6 inline-flex h-12 items-center gap-2.5 rounded-full border border-ink/25 px-6 text-[0.78rem] font-medium tracking-[0.16em] text-ink uppercase transition-[background-color,border-color,color,transform] duration-500 ease-soft hover:border-ink hover:bg-ink hover:text-paper active:scale-[0.98]"
+                    >
+                      Chiedi su WhatsApp
+                      <ArrowRightIcon
+                        size={15}
+                        className="transition-transform duration-500 ease-soft group-hover:translate-x-1"
+                        aria-hidden
+                      />
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -106,7 +113,7 @@ export default async function ServicesPage() {
       <div className="shell">
         <div className="border-t border-line" />
       </div>
-      <BookingCta />
+      <WhatsAppCta />
     </div>
   );
 }

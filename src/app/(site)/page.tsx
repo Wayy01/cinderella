@@ -3,22 +3,28 @@ import Image from "next/image";
 import bags from "@/assets/salon/bags.jpg";
 import bottles from "@/assets/salon/bottles.jpg";
 import cards from "@/assets/salon/cards.jpg";
+import counter from "@/assets/salon/counter.jpg";
+import curtainChair from "@/assets/salon/curtain-chair.jpg";
 import deskDetail from "@/assets/salon/desk-detail.jpg";
 import niche from "@/assets/salon/niche.jpg";
 import nicheWide from "@/assets/salon/niche-wide.jpg";
 import overview from "@/assets/salon/overview.jpg";
+import passage from "@/assets/salon/passage.jpg";
 import serviceColore from "@/assets/salon/service-colore.jpg";
 import servicePiega from "@/assets/salon/service-piega.jpg";
 import serviceTrattamenti from "@/assets/salon/service-trattamenti.jpg";
 import shelves from "@/assets/salon/shelves.jpg";
+import storefront from "@/assets/salon/storefront.jpg";
 import towels from "@/assets/salon/towels.jpg";
+import washChairs from "@/assets/salon/wash-chairs.jpg";
 import washStation from "@/assets/salon/wash-station.jpg";
-import { BookingCta } from "@/components/site/booking-cta";
 import { ButtonLink, TextLink } from "@/components/site/button-link";
 import { Gallery } from "@/components/site/gallery";
 import { HeroFilm } from "@/components/site/hero-film";
 import { ServiceIndex } from "@/components/site/service-index";
 import { SplitWords } from "@/components/site/split-words";
+import { WhatsAppCta } from "@/components/site/whatsapp-cta";
+import { whatsappUrl } from "@/lib/phone";
 import { SERVICES_INTRO, SITE_NAME, SITE_URL } from "@/lib/site";
 import { formatMinutes } from "@/lib/time";
 import { getCatalog, getSettings } from "@/server/catalog";
@@ -83,11 +89,6 @@ export default async function HomePage() {
         : [],
     ),
     sameAs: [`https://www.instagram.com/${contact.instagram}`],
-    potentialAction: {
-      "@type": "ReserveAction",
-      target: `${SITE_URL}/prenota`,
-      name: "Prenota un appuntamento",
-    },
   };
 
   return (
@@ -133,7 +134,11 @@ export default async function HomePage() {
               dell&apos;ascolto.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5 animate-fade [animation-delay:800ms]">
-              <ButtonLink href="/prenota">Prenota un appuntamento</ButtonLink>
+              {contact.phone && (
+                <ButtonLink href={whatsappUrl(contact.phone)} target="_blank" rel="noreferrer">
+                  Scrivici su WhatsApp
+                </ButtonLink>
+              )}
               <TextLink href="/servizi">Scopri i servizi</TextLink>
             </div>
           </div>
@@ -145,8 +150,8 @@ export default async function HomePage() {
           title="Il salone"
           items={[
             {
-              image: washStation,
-              alt: "I due lavatesta davanti alle mensole illuminate con i prodotti",
+              image: storefront,
+              alt: "La vetrina e l'ingresso di Cinderella's incorniciati da una ghirlanda natalizia",
               shape: "tall",
             },
             {
@@ -155,9 +160,19 @@ export default async function HomePage() {
               shape: "wide",
             },
             {
-              image: nicheWide,
-              alt: "La parete curva con le tende e una nicchia ad arco",
+              image: curtainChair,
+              alt: "La poltrona da taglio accanto alla parete curva e alle tende di lino",
               shape: "tall",
+            },
+            {
+              image: nicheWide,
+              alt: "La luce filtra tra le tende di lino accanto alla vetrina",
+              shape: "detail",
+            },
+            {
+              image: washStation,
+              alt: "I due lavatesta nella zona relax del salone",
+              shape: "wide",
             },
             {
               image: towels,
@@ -165,23 +180,33 @@ export default async function HomePage() {
               shape: "tall",
             },
             {
-              image: shelves,
-              alt: "Mensole illuminate con i prodotti e il lavabo",
-              shape: "wide",
+              image: passage,
+              alt: "Il passaggio in rovere accanto alla postazione di taglio",
+              shape: "detail",
+            },
+            {
+              image: counter,
+              alt: "Il bancone in rovere e la lampada sospesa all'ingresso del salone",
+              shape: "tall",
             },
             {
               image: deskDetail,
-              alt: "Un dettaglio del bancone con il fermacarte Cinderella's",
+              alt: "La penna dorata sul bancone di Cinderella's",
               shape: "tall",
+            },
+            {
+              image: washChairs,
+              alt: "Le poltrone verdi della zona lavaggio",
+              shape: "wide",
+            },
+            {
+              image: niche,
+              alt: "Una piccola scultura nella nicchia illuminata",
+              shape: "detail",
             },
             {
               image: cards,
               alt: "I biglietti da visita in una teca di vetro e ottone",
-              shape: "tall",
-            },
-            {
-              image: niche,
-              alt: "Una nicchia ad arco illuminata, con una piccola scultura",
               shape: "tall",
             },
           ]}
@@ -275,7 +300,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <BookingCta />
+      <WhatsAppCta />
     </>
   );
 }

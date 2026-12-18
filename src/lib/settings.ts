@@ -1,11 +1,8 @@
 export type DayHours = { open: boolean; from: number; to: number };
 
-export type BookingRules = {
+export type AgendaSettings = {
   slotInterval: number;
   capacity: number;
-  minLeadMinutes: number;
-  maxDaysAhead: number;
-  autoConfirm: boolean;
 };
 
 export type ContactInfo = {
@@ -22,7 +19,7 @@ export type ContactInfo = {
 export type SalonSettings = {
   /** Index 0 is Monday. */
   hours: DayHours[];
-  booking: BookingRules;
+  booking: AgendaSettings;
   contact: ContactInfo;
 };
 
@@ -46,9 +43,6 @@ export const DEFAULT_SETTINGS: SalonSettings = {
   booking: {
     slotInterval: 30,
     capacity: 1,
-    minLeadMinutes: 120,
-    maxDaysAhead: 60,
-    autoConfirm: true,
   },
   contact: {
     phone: "+393296481941",

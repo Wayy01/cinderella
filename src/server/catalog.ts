@@ -37,7 +37,10 @@ export async function getSettings(): Promise<SalonSettings> {
   const stored = Object.fromEntries(rows.map((r) => [r.key, r.value])) as Partial<SalonSettings>;
   return {
     hours: stored.hours ?? DEFAULT_SETTINGS.hours,
-    booking: { ...DEFAULT_SETTINGS.booking, ...stored.booking },
+    booking: {
+      slotInterval: stored.booking?.slotInterval ?? DEFAULT_SETTINGS.booking.slotInterval,
+      capacity: stored.booking?.capacity ?? DEFAULT_SETTINGS.booking.capacity,
+    },
     contact: { ...DEFAULT_SETTINGS.contact, ...stored.contact },
   };
 }

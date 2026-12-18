@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/brand/logo";
+import { whatsappUrl } from "@/lib/phone";
 
 const NAV = [
   { href: "/il-salone", label: "Il Salone" },
@@ -12,7 +13,15 @@ const NAV = [
   { href: "/contatti", label: "Contatti" },
 ];
 
-export function SiteHeader({ address, hoursSummary }: { address: string; hoursSummary: string }) {
+export function SiteHeader({
+  address,
+  hoursSummary,
+  phone,
+}: {
+  address: string;
+  hoursSummary: string;
+  phone: string;
+}) {
   const pathname = usePathname();
   const sentinel = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -82,13 +91,18 @@ export function SiteHeader({ address, hoursSummary }: { address: string; hoursSu
           </nav>
 
           <div className="relative z-10 flex items-center gap-2">
-            <Link
-              href="/prenota"
-              onClick={follow("/prenota")}
-              className="inline-flex h-10 items-center rounded-full bg-ink px-4 text-[0.7rem] min-[380px]:px-5 font-medium uppercase tracking-[0.18em] text-paper transition-[background-color,transform] duration-500 ease-soft hover:bg-moss active:scale-[0.98] lg:h-11 lg:px-6"
-            >
-              Prenota
-            </Link>
+            {phone && (
+              <a
+                href={whatsappUrl(phone)}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setOpenOn(null)}
+                aria-label="Scrivici su WhatsApp"
+                className="inline-flex h-10 items-center rounded-full bg-ink px-3 text-[0.7rem] min-[380px]:px-5 font-medium uppercase tracking-[0.18em] text-paper transition-[background-color,transform] duration-500 ease-soft hover:bg-moss active:scale-[0.98] lg:h-11 lg:px-6"
+              >
+                WhatsApp
+              </a>
+            )}
             <button
               type="button"
               aria-expanded={open}

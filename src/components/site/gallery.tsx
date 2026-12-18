@@ -7,12 +7,29 @@ import { useRef, type PointerEvent } from "react";
 export type GalleryItem = {
   image: StaticImageData;
   alt: string;
-  shape: "tall" | "wide";
+  shape: keyof typeof shapes;
 };
 
+// Tall and detail frames use the same photo height, with a tighter crop for details.
+const portraitSizes = "(min-width: 1024px) 408px, (min-width: 640px) 312px, 252px";
+
 const shapes = {
-  tall: "aspect-[3/4] h-[21rem] sm:h-[26rem] lg:h-[34rem]",
-  wide: "aspect-[4/3] h-[15rem] sm:h-[19rem] lg:h-[25rem]",
+  tall: {
+    frame: "aspect-[3/4] h-[21rem] sm:h-[26rem] lg:h-[34rem]",
+    sizes: portraitSizes,
+    position: "object-center",
+  },
+  wide: {
+    frame: "aspect-[3/2] h-[13.5rem] sm:h-[17rem] lg:h-[22.5rem]",
+    sizes: "(min-width: 1024px) 540px, (min-width: 640px) 408px, 324px",
+    position: "object-bottom",
+  },
+  // Keep the architecture on the right, leaving the product display out of frame.
+  detail: {
+    frame: "aspect-[2/5] h-[21rem] sm:h-[26rem] lg:h-[34rem]",
+    sizes: portraitSizes,
+    position: "object-right",
+  },
 };
 
 /** Horizontal strip of photos: native swipe on touch, click-and-drag with a mouse, arrows for keyboards. */
@@ -80,16 +97,16 @@ export function Gallery({ title, items }: { title: string; items: GalleryItem[] 
           <div
             key={item.image.src}
             data-reveal="image"
-            style={{ "--i": Math.min(i, 3) } as React.CSSProperties}
-            className={`relative shrink-0 overflow-hidden ${shapes[item.shape]}`}
+            style={{ "--i": i < 3 ? i : 0 } as React.CSSProperties}
+            className={`relative shrink-0 overflow-hidden ${shapes[item.shape].frame}`}
           >
             <Image
               src={item.image}
               alt={item.alt}
               fill
               draggable={false}
-              sizes="(min-width: 1024px) 34rem, 75vw"
-              className="object-cover"
+              sizes={shapes[item.shape].sizes}
+              className={`object-cover ${shapes[item.shape].position}`}
             />
           </div>
         ))}

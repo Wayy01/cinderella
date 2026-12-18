@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s | Cinderella's Hair Salon",
   },
   description:
-    "Un rifugio di calma a Brescia. Colore, taglio, piega e trattamenti per cute e capelli con i prodotti Philip Martin's. Prenota online il tuo appuntamento.",
+    "Un rifugio di calma a Brescia. Colore, taglio, piega e trattamenti per cute e capelli con i prodotti Philip Martin's. Per un appuntamento scrivici su WhatsApp.",
   openGraph: {
     type: "website",
     locale: "it_IT",
@@ -84,6 +84,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
         <SiteHeader
           address={`${contact.street}, ${contact.zip} ${contact.city}`}
           hoursSummary={hoursSummary(hours).join(" / ")}
+          phone={contact.phone}
         />
         <main id="contenuto" className="relative z-10">
           {children}

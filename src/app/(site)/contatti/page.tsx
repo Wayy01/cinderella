@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contatti" },
   title: "Contatti",
   description:
-    "Cinderella's Hair Salon è a Brescia, in Via Alessandro La Marmora 60. Orari di apertura, indicazioni e prenotazione online.",
+    "Cinderella's Hair Salon è a Brescia, in Via Alessandro La Marmora 60. Trova gli orari, le indicazioni e il numero WhatsApp del salone.",
 };
 
 export default async function ContactPage() {
@@ -26,7 +26,7 @@ export default async function ContactPage() {
       <PageIntro
         eyebrow="Contatti"
         title={["Vieni a", { em: "trovarci" }]}
-        lead={`Siamo a ${contact.city}, in ${contact.street}. Prenota online in qualsiasi momento oppure passa a trovarci in salone.`}
+        lead={`Siamo a ${contact.city}, in ${contact.street}. Scrivici per un appuntamento oppure passa a trovarci in salone.`}
       />
 
       <section className="shell grid gap-14 pb-24 lg:grid-cols-12 lg:gap-0 lg:pb-32">
@@ -75,26 +75,14 @@ export default async function ContactPage() {
           </div>
 
           <div data-reveal>
-            <h2 className="eyebrow font-sans">Scrivici</h2>
+            <h2 className="eyebrow font-sans">Recapiti</h2>
             <ul className="prose-body mt-5 flex flex-col items-start gap-1.5">
               {contact.phone && (
-                <>
-                  <li>
-                    <a href={`tel:${contact.phone}`} className="link-grow">
-                      {formatPhone(contact.phone)}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={whatsappUrl(contact.phone)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="link-grow"
-                    >
-                      WhatsApp
-                    </a>
-                  </li>
-                </>
+                <li>
+                  <a href={`tel:${contact.phone}`} className="link-grow">
+                    {formatPhone(contact.phone)}
+                  </a>
+                </li>
               )}
               {contact.email && (
                 <li>
@@ -118,13 +106,17 @@ export default async function ContactPage() {
             </ul>
           </div>
 
-          <div className="sm:col-span-2" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
-            <h2 className="eyebrow font-sans">Appuntamenti</h2>
-            <p className="prose-body mt-5">Scegli servizio, giorno e orario in pochi passaggi.</p>
-            <ButtonLink href="/prenota" className="mt-6">
-              Prenota un appuntamento
-            </ButtonLink>
-          </div>
+          {contact.phone && (
+            <div className="sm:col-span-2" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+              <h2 className="eyebrow font-sans">Appuntamenti</h2>
+              <p className="prose-body mt-5">
+                Dicci quale servizio ti interessa e quando vorresti venire. Troviamo insieme un orario.
+              </p>
+              <ButtonLink href={whatsappUrl(contact.phone)} target="_blank" rel="noreferrer" className="mt-6">
+                Scrivici su WhatsApp
+              </ButtonLink>
+            </div>
+          )}
         </div>
       </section>
 

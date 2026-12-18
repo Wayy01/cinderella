@@ -1,7 +1,7 @@
 import { PageHeader } from "@/components/admin/page-header";
 import {
   AccountForm,
-  BookingRulesForm,
+  AgendaSettingsForm,
   ClosuresForm,
   ContactForm,
   HoursForm,
@@ -29,8 +29,8 @@ export default async function SettingsPage() {
       <SettingsSection title={s.closuresTitle} hint={s.closuresHint}>
         <ClosuresForm closures={closures} />
       </SettingsSection>
-      <SettingsSection title={s.bookingTitle} hint={s.bookingHint}>
-        <BookingRulesForm initial={settings.booking} />
+      <SettingsSection title={s.agendaTitle} hint={s.agendaHint}>
+        <AgendaSettingsForm initial={settings.booking} />
       </SettingsSection>
       <SettingsSection title={s.contactTitle} hint={s.contactHint}>
         <ContactForm initial={settings.contact} />

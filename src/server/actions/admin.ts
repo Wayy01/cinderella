@@ -11,7 +11,7 @@ import { normalizePhone } from "@/lib/phone";
 import { isIsoDate } from "@/lib/time";
 import { getAppointment, searchClients, type AppointmentRow } from "../admin-data";
 import { createSession, destroySession, requireAdmin } from "../auth";
-import { BLOCKING_STATUSES, hasConflict, lockDays, upsertClient } from "../booking";
+import { BLOCKING_STATUSES, hasConflict, lockDays, upsertClient } from "../appointments";
 import { TAGS } from "../catalog";
 import { hashPassword, verifyPassword } from "../password";
 import { clientIp, hit, isLimited, reset } from "../rate-limit";
@@ -129,7 +129,6 @@ export async function saveAppointment(
     internalNote: data.internalNote,
   };
 
-  // Same lock as the public booking, so the dashboard and the site can't both take one slot.
   const outcome = await db.transaction(async (tx): Promise<number | "invalid" | "conflict"> => {
     const [current] = data.id ? await tx.select().from(appointments).where(eq(appointments.id, data.id)) : [];
     if (data.id && !current) return "invalid";
@@ -475,21 +474,14 @@ export async function saveHours(input: z.input<typeof hoursSchema>): Promise<Res
   return { ok: true };
 }
 
-const bookingSchema = z.object({
+const agendaSchema = z.object({
   slotInterval: z.number().refine((v) => [15, 20, 30, 45, 60].includes(v)),
   capacity: z.number().int().min(1).max(20),
-  minLeadMinutes: z
-    .number()
-    .int()
-    .min(0)
-    .max(7 * 1440),
-  maxDaysAhead: z.number().int().min(1).max(365),
-  autoConfirm: z.boolean(),
 });
 
-export async function saveBookingRules(input: z.input<typeof bookingSchema>): Promise<Result> {
+export async function saveAgendaSettings(input: z.input<typeof agendaSchema>): Promise<Result> {
   await requireAdmin();
-  const parsed = bookingSchema.safeParse(input);
+  const parsed = agendaSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "invalid" };
   await writeSetting("booking", parsed.data);
   return { ok: true };

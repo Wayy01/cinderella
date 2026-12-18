@@ -15,9 +15,9 @@ import bags from "@/assets/salon/bags.jpg";
 import bottles from "@/assets/salon/bottles.jpg";
 import inAmber from "@/assets/salon/in-amber.jpg";
 import shelves from "@/assets/salon/shelves.jpg";
-import { BookingCta } from "@/components/site/booking-cta";
 import { ButtonLink, TextLink } from "@/components/site/button-link";
 import { PageIntro } from "@/components/site/page-intro";
+import { WhatsAppCta } from "@/components/site/whatsapp-cta";
 import { whatsappUrl } from "@/lib/phone";
 import { getSettings } from "@/server/catalog";
 
@@ -312,7 +312,7 @@ export default async function PhilipMartinsPage() {
         </div>
       </section>
 
-      <BookingCta />
+      <WhatsAppCta />
     </>
   );
 }
